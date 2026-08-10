@@ -66,7 +66,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     return (
       <GateScreen
         icon={AlertTriangle}
-        iconClassName="bg-brand-red-light text-brand-red"
+        iconClassName="bg-brand-gold/15 text-brand-navy"
         title="Kunde inte ladda din profil"
         action={
           <Button size="lg" onClick={() => window.location.reload()}>

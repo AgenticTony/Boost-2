@@ -41,17 +41,17 @@ const TOCItem = ({
     onClick={onClick}
     className={`w-full flex items-center gap-3 px-4 py-3 text-left rounded-input transition-all duration-200 ${
       isActive
-        ? "bg-brand-red/10 border border-brand-red/30"
+        ? "bg-brand-navy/10 border border-brand-navy/30"
         : "hover:bg-white/5 border border-transparent"
     }`}
   >
     {isCompleted ? (
-      <CheckCircle2 className="w-4 h-4 text-brand-red flex-shrink-0" />
+      <CheckCircle2 className="w-4 h-4 text-brand-navy flex-shrink-0" />
     ) : (
       <Circle className="w-4 h-4 text-white/60 flex-shrink-0" />
     )}
     <span
-      className={`text-sm font-medium ${isActive ? "text-brand-red" : "text-white"}`}
+      className={`text-sm font-medium ${isActive ? "text-brand-navy" : "text-white"}`}
     >
       {number}. {title}
     </span>
@@ -261,11 +261,11 @@ export const HandbookReader = () => {
           {/* Hero */}
           <section className="relative overflow-hidden border-b border-border">
             <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface to-surface-dark opacity-50 pointer-events-none" />
-            <div className="absolute top-20 right-10 w-64 h-64 bg-brand-red/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-20 right-10 w-64 h-64 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none" />
             <div className="container-page relative py-12">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="px-3 py-1 bg-brand-red/10 text-brand-red text-xs font-medium rounded-pill">
+                  <span className="px-3 py-1 bg-brand-navy/10 text-brand-navy text-xs font-medium rounded-pill">
                     Handbok #{id}
                   </span>
                   <span className="text-text-muted text-sm">
@@ -301,7 +301,7 @@ export const HandbookReader = () => {
             <div className="max-w-3xl">
               <div className="flex items-start justify-between gap-4 mb-8">
                 <div>
-                  <span className="text-brand-red text-sm font-medium">
+                  <span className="text-brand-navy text-sm font-medium">
                     Kapitel {activeChapter + 1} av {chapters.length}
                   </span>
                   <h2 className="text-text text-2xl font-display font-bold mt-1">
@@ -313,7 +313,7 @@ export const HandbookReader = () => {
                   onClick={() => toggleComplete(activeChapter)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-input text-sm font-medium transition-all flex-shrink-0 ${
                     completedChapters.includes(activeChapter)
-                      ? "bg-brand-red/10 text-brand-red border border-brand-red/30"
+                      ? "bg-brand-navy/10 text-brand-navy border border-brand-navy/30"
                       : "bg-white text-text-muted border border-border hover:text-text"
                   }`}
                 >
@@ -354,10 +354,10 @@ export const HandbookReader = () => {
                     setActiveChapter(Math.max(0, activeChapter - 1))
                   }
                   disabled={activeChapter === 0}
-                  className="hover:border-brand-red/40 disabled:opacity-30"
+                  className="hover:border-brand-navy/40 disabled:opacity-30"
                 >
                   <ChevronLeft
-                    className="w-4 h-4 text-brand-red"
+                    className="w-4 h-4 text-brand-navy"
                     aria-hidden="true"
                   />
                   <span className="text-sm font-medium">Föregående</span>
@@ -369,7 +369,7 @@ export const HandbookReader = () => {
                     onClick={handleShare}
                     aria-label="Dela handbok"
                     title="Dela"
-                    className="p-2 hover:bg-white rounded-input border border-transparent hover:border-border text-brand-red transition-colors"
+                    className="p-2 hover:bg-white rounded-input border border-transparent hover:border-border text-brand-navy transition-colors"
                   >
                     <Share2 className="w-5 h-5" />
                   </button>
@@ -378,7 +378,7 @@ export const HandbookReader = () => {
                     onClick={handlePrint}
                     aria-label="Skriv ut handbok"
                     title="Skriv ut"
-                    className="p-2 hover:bg-white rounded-input border border-transparent hover:border-border text-brand-red transition-colors"
+                    className="p-2 hover:bg-white rounded-input border border-transparent hover:border-border text-brand-navy transition-colors"
                   >
                     <Printer className="w-5 h-5" />
                   </button>

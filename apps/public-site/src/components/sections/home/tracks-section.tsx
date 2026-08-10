@@ -132,10 +132,10 @@ function TrackCardHealth() {
     <ScrollReveal delay={0.2}>
       <Link
         to="/halsosparet"
-        className="group block relative overflow-hidden rounded-4xl border-l-4 border-brand-red cursor-pointer"
+        className="group block relative overflow-hidden rounded-4xl border-l-4 border-brand-gold cursor-pointer"
       >
         <span
-          className="absolute top-4 right-8 md:right-12 z-10 font-display font-extrabold text-[6rem] md:text-[9rem] leading-none select-none pointer-events-none text-brand-red/10"
+          className="absolute top-4 right-8 md:right-12 z-10 font-display font-extrabold text-[6rem] md:text-[9rem] leading-none select-none pointer-events-none text-brand-navy/10"
           aria-hidden="true"
         >
           03
@@ -154,13 +154,13 @@ function TrackCardHealth() {
             />
           </div>
           {/* Content */}
-          <div className="relative bg-brand-red/3 hover:bg-brand-red/6 px-8 py-10 md:px-12 md:py-14 flex-1 transition-colors duration-300">
+          <div className="relative bg-brand-gold/[0.06] hover:bg-brand-gold/[0.12] px-8 py-10 md:px-12 md:py-14 flex-1 transition-colors duration-300">
             <div className="flex flex-col gap-6">
               <div className="shrink-0">
-                <div className="inline-flex items-center justify-center h-14 w-14 md:h-16 md:w-16 rounded-2xl bg-brand-red/10 text-brand-red mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="inline-flex items-center justify-center h-14 w-14 md:h-16 md:w-16 rounded-2xl bg-brand-gold/20 text-brand-navy mb-4 group-hover:scale-110 transition-transform duration-300">
                   <Heart className="h-7 w-7 md:h-8 md:w-8" />
                 </div>
-                <p className="text-xs font-display font-semibold uppercase tracking-widest text-brand-red">
+                <p className="text-xs font-display font-semibold uppercase tracking-widest text-brand-navy">
                   Välmående & självförtroende
                 </p>
               </div>
@@ -173,7 +173,7 @@ function TrackCardHealth() {
                   och Boosta ditt självförtroende - fysisk aktivitet, psykisk
                   hälsa och kultur.
                 </p>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-red group-hover:gap-3 transition-all duration-300">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy group-hover:gap-3 transition-all duration-300">
                   Läs mer om hälsospåret
                   <ArrowRight className="h-4 w-4" />
                 </span>
@@ -197,7 +197,7 @@ export function TracksSection() {
 
       <div className="container-page relative">
         <div className="max-w-2xl mb-16 md:mb-20">
-          <p className="text-sm font-body font-medium text-brand-red tracking-widest uppercase mb-4">
+          <p className="text-sm font-body font-medium text-brand-navy tracking-widest uppercase mb-4">
             Tre vägar framåt
           </p>
           <h2 className="text-3xl md:text-[2.75rem] font-display font-extrabold text-text leading-tight mb-5">

@@ -55,7 +55,7 @@ export function PromiseIcons({ className }: Props) {
                 },
               })}
         >
-          <div className="flex items-center justify-center h-14 w-14 md:h-16 md:w-16 rounded-2xl bg-brand-red/10">
+          <div className="flex items-center justify-center h-14 w-14 md:h-16 md:w-16 rounded-2xl bg-brand-navy/10">
             <img
               src={p.src}
               alt={p.label}

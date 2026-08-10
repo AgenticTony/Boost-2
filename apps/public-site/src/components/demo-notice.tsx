@@ -18,7 +18,7 @@ export function DemoNotice({
       className="mt-6 flex items-start gap-3 rounded-xl border border-border/60 bg-muted/40 p-4 text-left"
     >
       <Info
-        className="mt-0.5 h-5 w-5 shrink-0 text-brand-red"
+        className="mt-0.5 h-5 w-5 shrink-0 text-brand-navy"
         aria-hidden="true"
       />
       <p className="text-sm leading-relaxed text-text-muted">

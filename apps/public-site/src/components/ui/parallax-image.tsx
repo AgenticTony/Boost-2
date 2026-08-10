@@ -24,7 +24,14 @@ type Props = {
  * creating a parallax depth effect. Disabled on mobile and when the user
  * prefers reduced motion.
  */
-export function ParallaxImage({ src, alt, speed = 0.3, className, width, height }: Props) {
+export function ParallaxImage({
+  src,
+  alt,
+  speed = 0.3,
+  className,
+  width,
+  height,
+}: Props) {
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 

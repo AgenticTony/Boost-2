@@ -56,12 +56,12 @@ export default function BridgePage() {
       {seo}
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <ScrollReveal direction="left">
               <div>
-                <div className="inline-flex items-center gap-2 bg-white/10 rounded-pill px-4 py-1.5 text-xs font-body font-medium text-brand-red-bright mb-6">
+                <div className="inline-flex items-center gap-2 bg-white/10 rounded-pill px-4 py-1.5 text-xs font-body font-medium text-brand-gold mb-6">
                   <Users className="h-3.5 w-3.5" />
                   ESF-projekt
                 </div>
@@ -83,17 +83,17 @@ export default function BridgePage() {
                   <div className="grid grid-cols-3 gap-0 divide-x divide-white/10">
                     {[
                       {
-                        icon: <Users className="h-5 w-5 text-brand-red" />,
+                        icon: <Users className="h-5 w-5 text-brand-navy" />,
                         value: "18-29",
                         sub: "år",
                       },
                       {
-                        icon: <Landmark className="h-5 w-5 text-brand-red" />,
+                        icon: <Landmark className="h-5 w-5 text-brand-navy" />,
                         value: "ESF",
                         sub: "finansierat",
                       },
                       {
-                        icon: <Handshake className="h-5 w-5 text-brand-red" />,
+                        icon: <Handshake className="h-5 w-5 text-brand-navy" />,
                         value: "AF",
                         sub: "samarbete",
                       },
@@ -190,7 +190,7 @@ export default function BridgePage() {
                   <ul className="space-y-3">
                     {eligibility.map((item) => (
                       <li key={item} className="flex items-center gap-3">
-                        <CheckCircle className="h-5 w-5 text-brand-red-bright shrink-0" />
+                        <CheckCircle className="h-5 w-5 text-brand-gold shrink-0" />
                         <span className="text-white/90">{item}</span>
                       </li>
                     ))}
@@ -305,7 +305,7 @@ export default function BridgePage() {
             <Button
               asChild
               size="lg"
-              className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
+              className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-gold/25 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/anmal-dig2">
                 Anmäl dig till Bridge <ArrowRight className="h-4 w-4" />

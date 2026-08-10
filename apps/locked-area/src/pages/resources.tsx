@@ -40,16 +40,16 @@ const ResourceCard = ({
   external,
 }: ResourceCardProps) => {
   const linkClasses =
-    "inline-flex items-center gap-2 text-brand-red hover:text-brand-red/80 text-sm font-medium transition-colors";
+    "inline-flex items-center gap-2 text-brand-navy hover:text-brand-navy/80 text-sm font-medium transition-colors";
 
   return (
-    <div className="bg-white border border-border rounded-card p-6 hover:border-brand-red/30 transition-all duration-300 shadow-sm flex flex-col">
+    <div className="bg-white border border-border rounded-card p-6 hover:border-brand-navy/30 transition-all duration-300 shadow-sm flex flex-col">
       <div className="flex items-start justify-between mb-4">
-        <div className="w-12 h-12 bg-brand-red/10 rounded-input flex items-center justify-center">
-          <Icon className="w-6 h-6 text-brand-red" />
+        <div className="w-12 h-12 bg-brand-navy/10 rounded-input flex items-center justify-center">
+          <Icon className="w-6 h-6 text-brand-navy" />
         </div>
         {badge && (
-          <span className="px-3 py-1 bg-brand-red/10 text-brand-red text-xs font-medium rounded-pill">
+          <span className="px-3 py-1 bg-brand-navy/10 text-brand-navy text-xs font-medium rounded-pill">
             {badge}
           </span>
         )}

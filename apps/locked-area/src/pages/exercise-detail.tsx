@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const DIFFICULTY_STYLES: Record<string, string> = {
   Lätt: "bg-success/20 text-success",
   Medel: "bg-brand-gold/20 text-brand-gold",
-  Svår: "bg-brand-red/20 text-brand-red",
+  Svår: "bg-brand-navy/20 text-brand-navy",
 };
 
 function BackLink() {
@@ -169,7 +169,7 @@ export default function ExerciseDetail() {
                   href={exercise.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-8 text-brand-red hover:text-brand-red/80 font-medium"
+                  className="inline-flex items-center gap-2 mt-8 text-brand-navy hover:text-brand-navy/80 font-medium"
                 >
                   <PlayCircle className="w-5 h-5" aria-hidden="true" />
                   Se instruktionsvideo

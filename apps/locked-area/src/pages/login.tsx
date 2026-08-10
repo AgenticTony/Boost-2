@@ -80,8 +80,8 @@ export default function Login() {
         <div className="w-full max-w-md">
           <div className="bg-card rounded-card border border-border p-8 shadow-md">
             <div className="flex justify-center mb-6">
-              <div className="w-12 h-12 rounded-input bg-brand-red/10 flex items-center justify-center">
-                <Lock className="w-6 h-6 text-brand-red" aria-hidden="true" />
+              <div className="w-12 h-12 rounded-input bg-brand-navy/10 flex items-center justify-center">
+                <Lock className="w-6 h-6 text-brand-navy" aria-hidden="true" />
               </div>
             </div>
 
@@ -116,7 +116,7 @@ export default function Login() {
                     className={cn(
                       "flex-1 py-3 text-sm font-medium transition-all",
                       selected
-                        ? "text-brand-red border-b-2 border-brand-red"
+                        ? "text-brand-navy border-b-2 border-brand-navy"
                         : "text-text-muted hover:text-text",
                     )}
                   >

@@ -375,7 +375,7 @@ export function Header() {
           {/* Anmälan */}
           <Button
             asChild
-            className="hidden lg:inline-flex bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-cta px-6"
+            className="hidden lg:inline-flex bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-cta px-6"
           >
             <Link to="/anmal-dig2">Anmälan</Link>
           </Button>
@@ -566,7 +566,7 @@ export function Header() {
                 <div className="mt-8 pt-6 border-t border-white/10">
                   <Button
                     asChild
-                    className="w-full bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-cta"
+                    className="w-full bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-cta"
                   >
                     <Link to="/anmal-dig2" onClick={closeMobile}>
                       Anmälan

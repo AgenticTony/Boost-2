@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <section className="flex min-h-[60vh] items-center justify-center px-6 bg-surface text-text">
           <div className="text-center max-w-md">
-            <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-red-light text-brand-red mb-6">
+            <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-brand-gold/15 text-brand-navy mb-6">
               <AlertTriangle className="h-8 w-8" />
             </div>
             <h1 className="text-3xl font-display font-extrabold text-text mb-3">

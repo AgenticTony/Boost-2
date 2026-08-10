@@ -90,7 +90,7 @@ export function LoginForm({
       <div className="text-right">
         <Link
           to="/forgot-password"
-          className="text-sm text-brand-red hover:text-brand-red/80 font-medium"
+          className="text-sm text-brand-navy hover:text-brand-navy/80 font-medium"
         >
           Glömt lösenord?
         </Link>
@@ -112,7 +112,7 @@ export function LoginForm({
         <button
           type="button"
           onClick={onRegisterClick}
-          className="text-brand-red hover:text-brand-red/80 font-medium"
+          className="text-brand-navy hover:text-brand-navy/80 font-medium"
         >
           Skapa ett här
         </button>

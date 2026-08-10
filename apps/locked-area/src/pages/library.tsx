@@ -170,7 +170,7 @@ export default function Library() {
         title={
           <>
             Ditt kompletta{" "}
-            <span className="text-brand-red">träningsbibliotek</span>
+            <span className="text-brand-navy">träningsbibliotek</span>
           </>
         }
         subtitle="Utforska vårt bibliotek med professionellt utvecklade övningar för alla nivåer. Filtrera efter svårighetsgrad, sök efter muskelgrupper och hitta de perfekta övningarna för ditt träningsprogram."
@@ -185,7 +185,10 @@ export default function Library() {
               key={label}
               className="flex items-center gap-2 bg-card rounded-input px-4 py-2 border border-border shadow-sm"
             >
-              <StatIcon className="w-5 h-5 text-brand-red" aria-hidden="true" />
+              <StatIcon
+                className="w-5 h-5 text-brand-navy"
+                aria-hidden="true"
+              />
               <span className="text-sm font-medium text-text">{label}</span>
             </div>
           ))}
@@ -194,11 +197,11 @@ export default function Library() {
 
       {/* Info Banner */}
       {showInfo && (
-        <div className="bg-brand-red/5 border-b border-brand-red/20">
+        <div className="bg-brand-navy/5 border-b border-brand-navy/20">
           <div className="container-page py-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-brand-red/10 rounded-pill flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Info className="w-4 h-4 text-brand-red" />
+              <div className="w-8 h-8 bg-brand-navy/10 rounded-pill flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Info className="w-4 h-4 text-brand-navy" />
               </div>
               <div className="flex-1">
                 <p className="text-text text-sm">
@@ -310,7 +313,7 @@ export default function Library() {
                 <article
                   key={exercise.id}
                   aria-labelledby={`exercise-${exercise.id}-title`}
-                  className="group relative bg-card rounded-card border border-border overflow-hidden hover:shadow-lg hover:border-brand-red/30 transition-all duration-300 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-navy"
+                  className="group relative bg-card rounded-card border border-border overflow-hidden hover:shadow-lg hover:border-brand-navy/30 transition-all duration-300 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-navy"
                 >
                   {/* Card Image Placeholder */}
                   <div className="relative h-48 bg-gradient-to-br from-brand-navy to-surface flex items-center justify-center overflow-hidden">
@@ -322,7 +325,7 @@ export default function Library() {
                             ? "bg-success/20 text-success"
                             : exercise.difficulty === "Medel"
                               ? "bg-brand-gold/20 text-brand-gold"
-                              : "bg-brand-red/20 text-brand-red"
+                              : "bg-brand-navy/20 text-brand-navy"
                         }`}
                       >
                         {exercise.difficulty}
@@ -333,7 +336,7 @@ export default function Library() {
                   <div className="p-6">
                     <h3
                       id={`exercise-${exercise.id}-title`}
-                      className="text-lg font-display font-bold text-text mb-2 group-hover:text-brand-red transition-colors"
+                      className="text-lg font-display font-bold text-text mb-2 group-hover:text-brand-navy transition-colors"
                     >
                       {exercise.title}
                     </h3>
@@ -360,7 +363,7 @@ export default function Library() {
                     <Link
                       to={`/exercise/${exercise.id}`}
                       aria-label={`Visa övning: ${exercise.title}`}
-                      className="w-full flex items-center justify-center gap-2 py-3 bg-brand-red text-white rounded-input font-semibold hover:bg-brand-red/90 transition-colors group-hover:shadow-lg after:absolute after:inset-0 after:content-['']"
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-brand-navy text-white rounded-input font-semibold hover:bg-brand-navy/90 transition-colors group-hover:shadow-lg after:absolute after:inset-0 after:content-['']"
                     >
                       Visa övning
                       <ChevronRight

@@ -35,9 +35,9 @@ export const FutureFeatures = ({
           className="bg-surface-dark/5 border border-border border-dashed rounded-card p-5"
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-brand-red/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-brand-navy/10 rounded-lg flex items-center justify-center">
               <feature.icon
-                className="w-5 h-5 text-brand-red"
+                className="w-5 h-5 text-brand-navy"
                 aria-hidden="true"
               />
             </div>

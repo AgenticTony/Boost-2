@@ -18,7 +18,7 @@ const spinnerVariants = cva("animate-spin rounded-full", {
     },
     tone: {
       brand: "border-brand-navy/20 border-t-brand-navy",
-      accent: "border-brand-red/20 border-t-brand-red",
+      accent: "border-brand-navy/20 border-t-brand-gold",
       /** For placement on a dark or coloured fill, e.g. inside a button. */
       onDark: "border-white/40 border-t-white",
     },

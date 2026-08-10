@@ -73,7 +73,7 @@ export default function DataskyddspolicyPage() {
       {seo}
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-brand-navy text-white">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <h1 className="mb-4 text-4xl font-display font-extrabold leading-tight md:text-5xl lg:text-[3.5rem]">
             Dataskyddspolicy
@@ -399,7 +399,7 @@ export default function DataskyddspolicyPage() {
             <h3 className="mt-6 mb-3 font-display font-semibold text-text">
               Vad vi inte kommer att göra med din data
             </h3>
-            <div className="rounded-xl border border-brand-red/20 bg-brand-red-light p-5">
+            <div className="rounded-xl border border-brand-navy/20 bg-brand-gold/15 p-5">
               <p className="text-sm leading-relaxed text-text">
                 Vi kommer inte att sälja dina personuppgifter till tredje part.
               </p>
@@ -602,7 +602,7 @@ export default function DataskyddspolicyPage() {
             </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-navy/10 text-brand-navy">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
@@ -616,7 +616,7 @@ export default function DataskyddspolicyPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-navy/10 text-brand-navy">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>

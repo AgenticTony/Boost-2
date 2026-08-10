@@ -38,7 +38,7 @@ export function AboutBoostSection() {
           <ScrollReveal>
             <div className="relative">
               <div
-                className="absolute -inset-4 rounded-3xl bg-brand-red/10 -rotate-1"
+                className="absolute -inset-4 rounded-3xl bg-brand-navy/10 -rotate-1"
                 aria-hidden="true"
               />
               <video
@@ -83,8 +83,8 @@ export function AboutBoostSection() {
               <div className="h-px bg-border mb-8" />
 
               <div className="flex items-center gap-3 mb-4">
-                <Heart className="h-5 w-5 text-brand-red" />
-                <p className="text-sm font-body font-medium text-brand-red tracking-widest uppercase">
+                <Heart className="h-5 w-5 text-brand-navy" />
+                <p className="text-sm font-body font-medium text-brand-navy tracking-widest uppercase">
                   Inkludering
                 </p>
               </div>

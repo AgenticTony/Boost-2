@@ -129,7 +129,7 @@ function Field({
 const inputCls = (error?: string) =>
   `rounded-input h-11 ${error ? "border-error" : ""}`;
 const selectCls = (error?: string) =>
-  `flex h-11 w-full rounded-input border bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red ${
+  `flex h-11 w-full rounded-input border bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${
     error ? "border-error" : "border-input"
   }`;
 
@@ -222,10 +222,10 @@ export default function AnmalDigPage() {
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
         <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red-bright tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-gold tracking-widest uppercase mb-4">
               Kom igång
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold leading-tight mb-4">
@@ -468,7 +468,7 @@ export default function AnmalDigPage() {
                     Läs mer i vår{" "}
                     <Link
                       to="/dataskyddspolicy"
-                      className="font-semibold text-brand-navy underline hover:text-brand-red"
+                      className="font-semibold text-brand-navy underline hover:text-brand-navy"
                     >
                       dataskyddspolicy
                     </Link>
@@ -483,7 +483,7 @@ export default function AnmalDigPage() {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full h-12 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand-red/20 hover:shadow-brand-red/30 transition-all duration-300"
+                    className="w-full bg-brand-navy text-white hover:bg-brand-navy/90 font-display font-semibold rounded-full h-12 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand-navy/20 hover:shadow-brand-navy/30 transition-all duration-300"
                   >
                     {isSubmitting ? "Skickar..." : "Skicka anmälan"}
                     {!isSubmitting && <ArrowRight className="h-4 w-4" />}
@@ -505,12 +505,12 @@ export default function AnmalDigPage() {
             </h2>
           </ScrollReveal>
           <div className="relative max-w-3xl mx-auto">
-            <div className="hidden md:block absolute top-6 left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-0.5 bg-brand-red/40" />
+            <div className="hidden md:block absolute top-6 left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-0.5 bg-brand-navy/40" />
             <div className="grid md:grid-cols-3 gap-8 md:gap-6">
               {steps.map((step, i) => (
                 <ScrollReveal key={step} delay={i * 0.15}>
                   <div className="text-center">
-                    <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-brand-red text-white font-display font-extrabold text-lg mb-4 relative z-10 shadow-lg shadow-brand-red/25">
+                    <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-brand-gold text-brand-navy font-display font-extrabold text-lg mb-4 relative z-10 shadow-lg shadow-brand-gold/25">
                       {i + 1}
                     </div>
                     <p className="text-white/90 font-medium">{step}</p>

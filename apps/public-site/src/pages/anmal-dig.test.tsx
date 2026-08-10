@@ -97,7 +97,8 @@ describe("AnmalDigPage (Anmälan → Google Form)", () => {
     });
     // /api/slots fires on mount, but a blocked submit must never hit Google.
     const googleCalls = fetchMock.mock.calls.filter(
-      (call) => Array.isArray(call) && String(call[0]).includes("docs.google.com"),
+      (call) =>
+        Array.isArray(call) && String(call[0]).includes("docs.google.com"),
     );
     expect(googleCalls).toHaveLength(0);
   });
@@ -158,10 +159,14 @@ describe("AnmalDigPage (Anmälan → Google Form)", () => {
 
     // /api/slots also fires on mount — filter to the Google POST specifically.
     const googleCalls = fetchMock.mock.calls.filter(
-      (call) => Array.isArray(call) && String(call[0]).includes("docs.google.com"),
+      (call) =>
+        Array.isArray(call) && String(call[0]).includes("docs.google.com"),
     );
     expect(googleCalls).toHaveLength(1);
-    expect(googleCalls[0][1]).toMatchObject({ method: "POST", mode: "no-cors" });
+    expect(googleCalls[0][1]).toMatchObject({
+      method: "POST",
+      mode: "no-cors",
+    });
   });
 
   it("shows an error if the network submission fails", async () => {

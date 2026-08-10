@@ -17,9 +17,9 @@ const tracks = [
     icon: Briefcase,
     headline: "Arbetsspåret",
     body: "Våra aktiviteter i arbetsspåret ger dig verktyg och kunskap för att navigera på arbetsmarknaden och utvecklas i din karriär. Finslipa ditt CV, behärska intervjuer och lär dig att söka arbete på ett kvalitativt sätt.",
-    cardBg: "bg-brand-red/[0.03]",
-    iconBg: "bg-brand-red/10",
-    iconText: "text-brand-red",
+    cardBg: "bg-brand-navy/[0.03]",
+    iconBg: "bg-brand-navy/10",
+    iconText: "text-brand-navy",
   },
   {
     href: "/halsosparet",

@@ -80,7 +80,7 @@ export default function VadViGorPage() {
       {seo}
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-navy/8 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
@@ -103,7 +103,7 @@ export default function VadViGorPage() {
             {branches.map((branch, i) => (
               <ScrollReveal key={branch.title} delay={i * 0.1}>
                 <div className="bg-surface rounded-2xl border border-border/60 p-8 md:p-10 shadow-sm hover:shadow-lg transition-all duration-300 h-full">
-                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-brand-red text-white mb-6">
+                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-brand-navy text-white mb-6">
                     <branch.icon className="h-6 w-6" />
                   </div>
                   <h2 className="font-display font-bold text-2xl text-text mb-3">
@@ -118,7 +118,7 @@ export default function VadViGorPage() {
                         key={point}
                         className="flex items-start gap-2 text-sm text-text-muted"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-brand-red mt-0.5 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-brand-navy mt-0.5 shrink-0" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -134,7 +134,7 @@ export default function VadViGorPage() {
       <section className="py-16 md:py-24 bg-surface">
         <div className="container-page">
           <ScrollReveal>
-            <p className="text-sm font-body font-medium text-brand-red tracking-widest uppercase mb-4">
+            <p className="text-sm font-body font-medium text-brand-navy tracking-widest uppercase mb-4">
               Vårt arbetssätt
             </p>
             <h2 className="text-3xl md:text-[2.75rem] font-display font-extrabold text-text leading-tight mb-14">
@@ -145,11 +145,11 @@ export default function VadViGorPage() {
             {steps.map((step, i) => (
               <ScrollReveal key={step.number} delay={i * 0.1}>
                 <div className="relative bg-white rounded-2xl border border-border/60 p-6 md:p-8 h-full">
-                  <span className="text-5xl font-display font-extrabold text-brand-red/10 absolute top-4 right-6">
+                  <span className="text-5xl font-display font-extrabold text-brand-navy/10 absolute top-4 right-6">
                     {step.number}
                   </span>
                   <div className="relative">
-                    <span className="inline-block text-xs font-display font-bold text-brand-red bg-brand-red/10 rounded-full px-3 py-1 mb-4">
+                    <span className="inline-block text-xs font-display font-bold text-brand-navy bg-brand-navy/10 rounded-full px-3 py-1 mb-4">
                       Steg {step.number}
                     </span>
                     <h3 className="font-display font-bold text-lg text-text mb-2">
@@ -182,7 +182,7 @@ export default function VadViGorPage() {
               <Button
                 asChild
                 size="lg"
-                className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
+                className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-gold/25 hover:scale-[1.02] transition-all duration-300"
               >
                 <Link to="/kontakt">
                   Kontakta oss <ArrowRight className="h-4 w-4" />

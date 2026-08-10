@@ -16,11 +16,11 @@ export default function PressMediaPage() {
       {seo}
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red-bright tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-gold tracking-widest uppercase mb-4">
               Press
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold leading-tight mb-4">
@@ -67,7 +67,7 @@ export default function PressMediaPage() {
                     Anna Nettrup - Projektledare
                   </p>
                   <div className="flex items-center gap-2 text-sm text-text-muted">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                    <Mail className="h-4 w-4 text-brand-navy" />
                     <a
                       href="mailto:anna.nettrup@boostbyfcr.se"
                       className="hover:text-brand-navy transition-colors"
@@ -76,7 +76,7 @@ export default function PressMediaPage() {
                     </a>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-muted">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                    <Phone className="h-4 w-4 text-brand-navy" />
                     <a
                       href="tel:+46709921766"
                       className="hover:text-brand-navy transition-colors"
@@ -97,7 +97,7 @@ export default function PressMediaPage() {
                     Käthe Andersson - Samarbetssansvarig
                   </p>
                   <div className="flex items-center gap-2 text-sm text-text-muted">
-                    <Mail className="h-4 w-4 text-brand-red" />
+                    <Mail className="h-4 w-4 text-brand-navy" />
                     <a
                       href="mailto:kathe.andersson@boostbyfcr.se"
                       className="hover:text-brand-navy transition-colors"
@@ -106,7 +106,7 @@ export default function PressMediaPage() {
                     </a>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-muted">
-                    <Phone className="h-4 w-4 text-brand-red" />
+                    <Phone className="h-4 w-4 text-brand-navy" />
                     <a
                       href="tel:+46721645345"
                       className="hover:text-brand-navy transition-colors"

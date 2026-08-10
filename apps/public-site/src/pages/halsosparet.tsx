@@ -49,10 +49,10 @@ export default function HalsosparetPage() {
           />
         </div>
         <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
-        <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red-bright tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-gold tracking-widest uppercase mb-4">
               Hälsospåret
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold leading-tight mb-4">
@@ -95,7 +95,7 @@ export default function HalsosparetPage() {
             <ScrollReveal direction="right">
               <div className="hidden lg:block">
                 <div className="relative">
-                  <div className="absolute -inset-4 rounded-3xl bg-brand-red/10 -rotate-1" />
+                  <div className="absolute -inset-4 rounded-3xl bg-brand-navy/10 -rotate-1" />
                   <div className="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-brand-blue-light/20" />
                   <img
                     src="/images/Haelsospaaret2.jpeg"
@@ -123,7 +123,7 @@ export default function HalsosparetPage() {
             ].map((stat, i) => (
               <ScrollReveal key={stat.label} delay={i * 0.1}>
                 <div className="rounded-2xl bg-white/[0.07] backdrop-blur-sm border border-white/10 py-6 px-4">
-                  <p className="text-2xl md:text-3xl font-display font-extrabold text-brand-red-bright tracking-tight">
+                  <p className="text-2xl md:text-3xl font-display font-extrabold text-brand-gold tracking-tight">
                     {stat.emoji}
                   </p>
                   <p className="mt-2 text-white/60 text-xs md:text-sm">
@@ -181,7 +181,7 @@ export default function HalsosparetPage() {
             <Button
               asChild
               size="lg"
-              className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
+              className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-gold/25 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/anmal-dig2">
                 Börja din resa <ArrowRight className="h-4 w-4" />

@@ -83,10 +83,7 @@ export default function App() {
               <Route path="/anmal-dig2" element={<AnmalDig2Page />} />
               <Route path="/arbetssokande" element={<ArbetssokandePage />} />
               <Route path="/bridge" element={<BridgePage />} />
-              <Route
-                path="/cookiepolicy"
-                element={<CookiepolicyPage />}
-              />
+              <Route path="/cookiepolicy" element={<CookiepolicyPage />} />
               <Route
                 path="/dataskyddspolicy"
                 element={<DataskyddspolicyPage />}

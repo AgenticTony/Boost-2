@@ -25,7 +25,7 @@ export function SelfmadeSection() {
                   stiffness: 100,
                 }}
               >
-                <div className="absolute -inset-4 rounded-3xl bg-brand-red/10 -rotate-1" />
+                <div className="absolute -inset-4 rounded-3xl bg-brand-navy/10 -rotate-1" />
                 <div className="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-brand-blue-light/20" />
                 <img
                   src="/images/tree_selfmade.png"
@@ -46,7 +46,7 @@ export function SelfmadeSection() {
               <h2 className="text-3xl md:text-[2.5rem] font-display font-extrabold text-text leading-tight mb-4">
                 Selfmade & Strong
               </h2>
-              <p className="text-brand-red font-display font-semibold text-lg mb-4">
+              <p className="text-brand-navy font-display font-semibold text-lg mb-4">
                 Progress by FCR
               </p>
               <div className="space-y-4 text-text-muted leading-relaxed">
@@ -76,7 +76,7 @@ export function SelfmadeSection() {
                   key={result.label}
                   className="flex items-start gap-2 text-sm text-text-muted"
                 >
-                  <span className="mt-1 h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" />
+                  <span className="mt-1 h-1.5 w-1.5 rounded-full bg-brand-navy shrink-0" />
                   {result.label}
                 </div>
               ))}
@@ -107,7 +107,7 @@ export function SelfmadeSection() {
             </div>
 
             {/* Participant quote */}
-            <div className="mt-8 pl-4 border-l-4 border-brand-red/40">
+            <div className="mt-8 pl-4 border-l-4 border-brand-navy/40">
               <p className="text-text-muted italic leading-relaxed text-base">
                 "Jag tar med mig bättre självförtroende och en känsla av att jag
                 faktiskt kan påverka min egen framtid."

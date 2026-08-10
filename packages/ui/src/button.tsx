@@ -22,17 +22,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-brand-red text-white hover:bg-brand-red/90",
+        default: "bg-brand-navy text-white hover:bg-brand-navy/90",
         success: "bg-success text-white hover:bg-success/90",
         outline:
           "border border-border bg-white text-text hover:bg-muted hover:text-text",
         secondary: "bg-surface text-text hover:bg-surface-dark/80",
+        /** Stays red, and now means something: red is no longer the default. */
         danger: "border border-brand-red text-brand-red hover:bg-brand-red/5",
         /** For the navy header bar, where the surface is dark. */
         onDark:
           "border border-brand-red/30 text-brand-red-bright hover:bg-brand-red/10",
         ghost: "text-text-muted hover:bg-muted hover:text-text",
-        link: "text-brand-red underline-offset-4 hover:underline",
+        link: "text-brand-navy underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-9 px-3 text-sm",

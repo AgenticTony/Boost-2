@@ -18,7 +18,7 @@ export default function VerifyEmail() {
         </p>
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red/90 text-white font-semibold px-6 py-2.5 rounded-cta transition-all"
+          className="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold px-6 py-2.5 rounded-cta transition-all"
         >
           Till inloggning
         </Link>

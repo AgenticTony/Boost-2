@@ -14,7 +14,7 @@ describe("Button", () => {
   it("renders a button with the default pill CTA styling", () => {
     render(<Button>Logga in</Button>);
     const button = screen.getByRole("button", { name: "Logga in" });
-    expect(button).toHaveClass("bg-brand-red", "rounded-cta");
+    expect(button).toHaveClass("bg-brand-navy", "rounded-cta");
   });
 
   it("does not suppress the app-wide focus outline", () => {
@@ -34,7 +34,7 @@ describe("Button", () => {
     );
     const link = screen.getByRole("link", { name: "Till startsidan" });
     expect(link).toHaveAttribute("href", "/");
-    expect(link).toHaveClass("bg-brand-red");
+    expect(link).toHaveClass("bg-brand-navy");
   });
 
   it("does not fire onClick while disabled", async () => {
