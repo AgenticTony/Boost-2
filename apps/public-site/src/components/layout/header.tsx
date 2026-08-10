@@ -17,6 +17,16 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+/**
+ * The locked area is a separate deployment, so this is an absolute URL rather
+ * than a route. Kept configurable because the host is moving: it lived on
+ * Cloudflare Pages and is going to Vercel, and a hardcoded hostname is how a
+ * link ends up pointing at the old one long after the move.
+ */
+const LOCKED_AREA_LOGIN_URL =
+  import.meta.env.VITE_LOCKED_AREA_URL ||
+  "https://boost-by-fcr-locked-area.pages.dev/login";
+
 /* Anna's requested nav order: Arbetssökande, Arbetsgivare, Skolor, Om oss, Mer */
 const jobSeekerLinks = [
   {
@@ -186,7 +196,7 @@ export function Header() {
   }, [mobileOpen, closeMobile]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0A1929]/95 backdrop-blur-md shadow-lg border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-md shadow-lg border-b border-white/10">
       <a href="#main-content" className="skip-to-content">
         Hoppa till huvudinnehåll
       </a>
@@ -210,12 +220,12 @@ export function Header() {
             <div className="flex items-center">
               <Link
                 to="/arbetssokande"
-                className="px-1.5 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+                className="px-1.5 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
               >
                 Arbetssökande
               </Link>
               <button
-                className="px-1.5 py-2 text-white/80 hover:text-[#D4AF37] transition-colors"
+                className="px-1.5 py-2 text-white/80 hover:text-brand-gold transition-colors"
                 aria-expanded={activeDropdown === "job-seeker"}
                 aria-haspopup="true"
                 aria-controls="dropdown-job-seeker"
@@ -234,7 +244,7 @@ export function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
-                  className="absolute top-full left-0 mt-1 w-64 bg-[#0A1929]/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
+                  className="absolute top-full left-0 mt-1 w-64 bg-brand-navy/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
                   onKeyDown={(e) => handlePanelKeyDown(e, "job-seeker")}
                 >
                   {jobSeekerLinks.map((link) => (
@@ -242,7 +252,7 @@ export function Header() {
                       key={link.href}
                       to={link.href}
                       role="menuitem"
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                     >
                       <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                       {link.label}
@@ -255,21 +265,21 @@ export function Header() {
 
           <Link
             to="/foretag"
-            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
           >
             Arbetsgivare
           </Link>
 
           <Link
             to="/studier"
-            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
           >
             Skolor och utbildningsanordnare
           </Link>
 
           <Link
             to="/vad-vi-gor"
-            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+            className="px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
           >
             Vårt arbetssätt
           </Link>
@@ -283,12 +293,12 @@ export function Header() {
             <div className="flex items-center">
               <Link
                 to="/vem-vi-ar"
-                className="px-1.5 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+                className="px-1.5 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
               >
                 Om oss
               </Link>
               <button
-                className="px-1.5 py-2 text-white/80 hover:text-[#D4AF37] transition-colors"
+                className="px-1.5 py-2 text-white/80 hover:text-brand-gold transition-colors"
                 aria-expanded={activeDropdown === "about"}
                 aria-haspopup="true"
                 aria-controls="dropdown-about"
@@ -307,7 +317,7 @@ export function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
-                  className="absolute top-full left-0 mt-1 w-52 bg-[#0A1929]/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
+                  className="absolute top-full left-0 mt-1 w-52 bg-brand-navy/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
                   onKeyDown={(e) => handlePanelKeyDown(e, "about")}
                 >
                   {aboutLinks.map((link) => (
@@ -315,7 +325,7 @@ export function Header() {
                       key={link.href}
                       to={link.href}
                       role="menuitem"
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                     >
                       <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                       {link.label}
@@ -333,7 +343,7 @@ export function Header() {
             onMouseLeave={() => setActiveDropdown(null)}
           >
             <button
-              className="flex items-center gap-1 px-3 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+              className="flex items-center gap-1 px-3 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
               aria-expanded={activeDropdown === "more"}
               aria-haspopup="true"
               aria-controls="dropdown-more"
@@ -351,7 +361,7 @@ export function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
-                  className="absolute top-full right-0 mt-1 w-52 bg-[#0A1929]/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
+                  className="absolute top-full right-0 mt-1 w-52 bg-brand-navy/95 backdrop-blur-md rounded-card shadow-lg border border-white/10 p-2"
                   onKeyDown={(e) => handlePanelKeyDown(e, "more")}
                 >
                   {moreLinks.map((link) => (
@@ -359,7 +369,7 @@ export function Header() {
                       key={link.href}
                       to={link.href}
                       role="menuitem"
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                     >
                       <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                       {link.label}
@@ -382,10 +392,10 @@ export function Header() {
 
           {/* Medlemsarea */}
           <a
-            href="https://boost-by-fcr-locked-area.pages.dev/login"
+            href={LOCKED_AREA_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden lg:inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-[#D4AF37] transition-colors rounded-md hover:bg-white/10"
+            className="hidden lg:inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium whitespace-nowrap text-white/80 hover:text-brand-gold transition-colors rounded-md hover:bg-white/10"
           >
             <Lock className="h-4 w-4" />
             Medlemsarea
@@ -394,7 +404,7 @@ export function Header() {
           {/* Mobile menu toggle */}
           <button
             ref={toggleRef}
-            className="lg:hidden p-2 text-white/80 hover:text-[#D4AF37]"
+            className="lg:hidden p-2 text-white/80 hover:text-brand-gold"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={mobileOpen}
@@ -440,7 +450,9 @@ export function Header() {
                 maxWidth: 360,
                 zIndex: 50,
                 overflowY: "auto",
-                backgroundColor: "#0A1929",
+                // The token, not a near-miss of it. Inline because the drawer
+                // is positioned imperatively.
+                backgroundColor: "var(--color-brand-navy)",
               }}
               role="dialog"
               aria-modal="true"
@@ -468,9 +480,9 @@ export function Header() {
                     <Link
                       to="/anmal-dig"
                       onClick={closeMobile}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold text-[#D4AF37] hover:bg-white/10 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-semibold text-brand-gold hover:bg-white/10 transition-colors"
                     >
-                      <PenLine className="h-5 w-5 text-[#D4AF37]" />
+                      <PenLine className="h-5 w-5 text-brand-gold" />
                       Anmälan
                     </Link>
                   </div>
@@ -485,7 +497,7 @@ export function Header() {
                           key={link.href}
                           to={link.href}
                           onClick={closeMobile}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                         >
                           <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                           {link.label}
@@ -498,7 +510,7 @@ export function Header() {
                     <Link
                       to="/foretag"
                       onClick={closeMobile}
-                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-[#D4AF37] hover:bg-white/10 rounded-md transition-colors"
+                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-brand-gold hover:bg-white/10 rounded-md transition-colors"
                     >
                       Arbetsgivare
                     </Link>
@@ -508,7 +520,7 @@ export function Header() {
                     <Link
                       to="/studier"
                       onClick={closeMobile}
-                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-[#D4AF37] hover:bg-white/10 rounded-md transition-colors"
+                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-brand-gold hover:bg-white/10 rounded-md transition-colors"
                     >
                       Skolor och utbildningsanordnare
                     </Link>
@@ -518,7 +530,7 @@ export function Header() {
                     <Link
                       to="/vad-vi-gor"
                       onClick={closeMobile}
-                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-[#D4AF37] hover:bg-white/10 rounded-md transition-colors"
+                      className="block px-3 py-2.5 text-sm font-medium text-white/80 hover:text-brand-gold hover:bg-white/10 rounded-md transition-colors"
                     >
                       Vårt arbetssätt
                     </Link>
@@ -534,7 +546,7 @@ export function Header() {
                           key={link.href}
                           to={link.href}
                           onClick={closeMobile}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                         >
                           <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                           {link.label}
@@ -553,7 +565,7 @@ export function Header() {
                           key={link.href}
                           to={link.href}
                           onClick={closeMobile}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-[#D4AF37] hover:bg-white/10 transition-colors"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-white/80 hover:text-brand-gold hover:bg-white/10 transition-colors"
                         >
                           <link.icon className={`h-5 w-5 ${link.iconColor}`} />
                           {link.label}

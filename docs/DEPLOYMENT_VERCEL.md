@@ -1,37 +1,41 @@
 # Deploying on Vercel
 
-This is a monorepo with **two** apps, so it needs **two Vercel projects**. A
-Vercel project serves exactly one output directory, and the build here produces
-two: `apps/public-site/dist` and `apps/locked-area/dist`.
+Everything runs on Vercel. Cloudflare is gone: no Workers, no Pages, no
+`wrangler`, no `_redirects`.
 
-That is what the first failure was. Both apps compiled fine:
-
-```
-✓ built in 1.10s     (public-site)
-✓ built in 801ms     (locked-area)
-Error: No Output Directory named "public" found after the Build completed.
-```
-
-Nothing was broken. With no `vercel.json`, Vercel looked for `public/` at the
-repo root, which does not exist.
+This is a monorepo with two apps, so it needs **two Vercel projects**. A project
+serves exactly one output directory, and the build produces two.
 
 ---
 
 ## Project 1 — public site
 
-Configured by `vercel.json` at the repo root. No dashboard changes needed.
+Configured by `vercel.json` at the repo root. Nothing to set in the dashboard.
 
 | Setting | Value |
 |---|---|
 | Root Directory | *(repo root — leave empty)* |
-| Build Command | `npm run build:public` (from `vercel.json`) |
-| Output Directory | `apps/public-site/dist` (from `vercel.json`) |
+| Build Command | `npm run build:public` *(from vercel.json)* |
+| Output Directory | `apps/public-site/dist` *(from vercel.json)* |
+
+### Environment variables
+
+| Name | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Contact form email. **Not** `VITE_`-prefixed — it must never reach the browser. |
+| `RESEND_FROM_EMAIL` | Verified sender on the Resend domain. |
+| `RESEND_TO_EMAIL` | Where contact messages land. |
+| `VITE_LOCKED_AREA_URL` | Absolute login URL of project 2, e.g. `https://<locked>.vercel.app/login`. Set this once project 2 exists, or the header keeps pointing at the old Cloudflare host. |
+| `VITE_HYGRAPH_ENDPOINT` | Optional. Defaults to the baked-in published-content CDN URL. |
+
+`VITE_CONTACT_ENDPOINT` should stay **unset** in production. The form posts to
+same-origin `/api/contact`; the variable exists only to point a local dev server
+at a deployed function.
 
 ## Project 2 — locked area
 
-`vercel.json` at the root would point this project at the public site too, so
-set these **in the dashboard** under Settings → Build & Development, with
-"Override" ticked:
+The root `vercel.json` would aim this project at the public site, so set these
+in the dashboard under Settings → Build & Development, with "Override" ticked:
 
 | Setting | Value |
 |---|---|
@@ -39,49 +43,76 @@ set these **in the dashboard** under Settings → Build & Development, with
 | Build Command | `npm run build:locked` |
 | Output Directory | `apps/locked-area/dist` |
 
-**Do not set Root Directory to `apps/locked-area`.** The apps consume
-`@boost/ui` through npm workspaces, which are declared in the root
-`package.json`. Installing from inside `apps/locked-area` cannot resolve the
-workspace link and the build fails on a missing module.
+Environment: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
-The locked area also needs the SPA rewrite. Add `apps/locked-area/vercel.json`
-if you prefer config over dashboard settings, but note a project reading from
-the repo root uses the **root** `vercel.json`, not a nested one.
+**Do not set Root Directory to `apps/locked-area`.** Both apps consume
+`@boost/ui` through npm workspaces declared in the root `package.json`.
+Installing from inside an app cannot resolve the workspace link, and the build
+fails on a missing module.
+
+This project also needs the SPA rewrite — add it in the dashboard, or give the
+project its own `vercel.json` and point Root Directory at the repo root anyway.
 
 ---
 
-## Why the rewrite matters
+## The contact form
 
-Both apps are client-routed single-page apps. Without a rewrite, only `/`
-resolves — every deep link (`/kontakt`, `/vem-vi-ar`) returns 404, because no
-such file exists on disk.
+`api/contact.ts` at the repo root deploys as `/api/contact`. It replaced a
+Cloudflare Worker, and two things improved in the move:
 
-Both apps still carry `public/_redirects`:
+- **It is same-origin.** The Worker answered `Access-Control-Allow-Origin: *`,
+  so anyone anywhere could POST to it and send mail through the Resend account
+  from the Boost domain. Served from the site's own `/api`, that hole closes
+  without CORS at all.
+- **One place for the secret.** The Resend key lives in Vercel's environment
+  rather than a second provider's secret store.
 
-```
-/*    /index.html   200
-```
+The Worker also lived on `contact-worker.moh17670s.workers.dev` — a personal
+Cloudflare account belonging to someone no longer on the project. The contact
+form depended on infrastructure nobody here controlled.
 
-That is **Cloudflare Pages syntax and Vercel ignores it entirely.** The
-equivalent lives in `vercel.json`:
+## SPA routing
+
+Both apps are client-routed. Without a rewrite only `/` resolves and every deep
+link 404s, because no such file exists on disk.
+
+`vercel.json` carries it:
 
 ```json
 "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 ```
 
-Vercel serves a matching static file before applying a rewrite, so this does
+Vercel serves a matching static file *before* applying a rewrite, so this does
 not shadow `/assets/*`, `/robots.txt` or `/sitemap.xml`.
 
-Keep `_redirects` only while Cloudflare is still serving traffic. Once DNS is
-on Vercel, delete both files so nobody has to guess which host is authoritative.
+The old Cloudflare `public/_redirects` files are deleted. They used Cloudflare
+syntax that Vercel ignores entirely, so leaving them would have been a trap: a
+file that looks like it configures routing while doing nothing.
 
-## After the first successful deploy
+## Redirects
 
-Check a deep link, not just the homepage:
+`/anmal-dig2` → `/anmal-dig`, permanent. The page was renamed and the old URL is
+in the sitemap, so it may be indexed or bookmarked. It is also handled by a
+route in `App.tsx`, so it survives a change of hosting.
 
-```
+---
+
+## After the first deploy, check these
+
+The homepage succeeding proves less than it looks. Check:
+
+```bash
+# deep link — proves the rewrite works
 curl -o /dev/null -w "%{http_code}\n" https://<deployment>/kontakt
+
+# renamed page redirects rather than 404s
+curl -o /dev/null -w "%{http_code}\n" https://<deployment>/anmal-dig2
+
+# contact endpoint is reachable and rejects a GET
+curl -o /dev/null -w "%{http_code}\n" https://<deployment>/api/contact
 ```
 
-`200` means the rewrite is working. `404` means it is not, and the homepage
-alone would not have told you.
+Expect `200`, `308`, `405`.
+
+Then send one real message through the form and confirm it arrives. Nothing
+above proves Resend is configured — only a delivered email does.

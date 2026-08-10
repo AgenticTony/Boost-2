@@ -17,8 +17,9 @@
     "verify:locked": "cd apps/locked-area && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1"
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vercel/node": "^5.0.0"
   }
 }

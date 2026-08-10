@@ -1,6 +1,12 @@
 import { GraphQLClient } from "graphql-request";
 import type { ApiAdapter } from "./adapter";
-import type { NewsArticle, TimelineEntry, Resource, OpenPosition, TeamMember } from "@/types";
+import type {
+  NewsArticle,
+  TimelineEntry,
+  Resource,
+  OpenPosition,
+  TeamMember,
+} from "@/types";
 import type { RegistrationFormData, ContactFormData } from "@/types/forms";
 
 // ─── Hygraph field mapping ─────────────────────────────────────────
@@ -345,7 +351,7 @@ export function createHygraphAdapter(
     },
 
     // Forms are not CMS-backed. Registration stays a no-op pending a backend;
-    // contact posts to the Cloudflare contact-worker (see VITE_CONTACT_WORKER_URL).
+    // contact posts to same-origin /api/contact (a Vercel function).
     // delivered=false signals to the UI that nothing was actually sent.
     async submitRegistration(_data: RegistrationFormData) {
       console.warn(
@@ -355,12 +361,12 @@ export function createHygraphAdapter(
     },
 
     async submitContact(data: ContactFormData) {
-      // The contact-worker URL is a public browser endpoint (not a secret), so
-      // the production default is baked in here. VITE_CONTACT_WORKER_URL overrides
-      // it for staging/dev or if the worker moves (see .env.example).
-      const url =
-        import.meta.env.VITE_CONTACT_WORKER_URL ||
-        "https://contact-worker.moh17670s.workers.dev";
+      // Same-origin. This used to be a Cloudflare Worker on a *.workers.dev
+      // host with Access-Control-Allow-Origin: *, which meant anyone could POST
+      // to it and send mail through our Resend account. Served from our own
+      // /api it needs no CORS at all. VITE_CONTACT_ENDPOINT overrides it for
+      // local work against a deployed function.
+      const url = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact";
       try {
         const res = await fetch(url, {
           method: "POST",

@@ -50,12 +50,10 @@ export function createMockAdapter(): ApiAdapter {
 
     async submitContact(data) {
       // Real submission even in mock mode - the contact form should always send.
-      // (Other endpoints stay mock while Hygraph has no data.) The worker URL is
-      // a public browser endpoint; the production default is baked in here and
-      // VITE_CONTACT_WORKER_URL overrides it for staging/dev.
-      const url =
-        import.meta.env.VITE_CONTACT_WORKER_URL ||
-        "https://contact-worker.moh17670s.workers.dev";
+      // (Other endpoints stay mock while Hygraph has no data.) Same-origin, so
+      // no CORS and no second provider; VITE_CONTACT_ENDPOINT overrides it for
+      // local work against a deployed function.
+      const url = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact";
       try {
         const res = await fetch(url, {
           method: "POST",

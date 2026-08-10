@@ -106,8 +106,8 @@ describe("mock-adapter", () => {
   });
 
   describe("submitContact", () => {
-    it("POSTs to VITE_CONTACT_WORKER_URL and reports delivered on success", async () => {
-      vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
+    it("POSTs to the configured endpoint and reports delivered on success", async () => {
+      vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({ success: true, id: "abc" }),
@@ -131,8 +131,8 @@ describe("mock-adapter", () => {
       vi.unstubAllEnvs();
     });
 
-    it("falls back to the deployed worker when VITE_CONTACT_WORKER_URL is unset", async () => {
-      vi.stubEnv("VITE_CONTACT_WORKER_URL", "");
+    it("falls back to same-origin /api/contact when VITE_CONTACT_ENDPOINT is unset", async () => {
+      vi.stubEnv("VITE_CONTACT_ENDPOINT", "");
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({ success: true, id: "abc" }),
@@ -147,7 +147,7 @@ describe("mock-adapter", () => {
       });
 
       expect(fetchMock).toHaveBeenCalledWith(
-        "https://contact-worker.moh17670s.workers.dev",
+        "/api/contact",
         expect.objectContaining({ method: "POST" }),
       );
       expect(result).toEqual({ success: true, delivered: true });
@@ -157,7 +157,7 @@ describe("mock-adapter", () => {
     });
 
     it("reports not delivered when the worker call fails", async () => {
-      vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
+      vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
       vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
       const result = await adapter.submitContact({
         name: "Test User",
