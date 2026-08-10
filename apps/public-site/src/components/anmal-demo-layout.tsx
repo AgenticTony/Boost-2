@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { Clock, Shield, MessageCircle } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { WaveDivider } from "@/components/ui/wave-divider";
@@ -11,45 +10,18 @@ const steps = [
 ];
 
 /**
- * Shared chrome for Anmälan pages - the hero, trust bar, and "Vad händer sen?"
- * sections that wrap the form. `children` is the form itself, so each page
- * (the live iframe embed /anmal-dig2, the Supabase demo /anmal-dig3) controls
- * its own submission mechanism while the surrounding page stays identical.
+ * Shared chrome for the Anmälan page - the hero, trust bar, and "Vad händer
+ * sen?" sections that wrap the form. `children` is the form itself, so the
+ * submission mechanism can change without disturbing the page around it.
  *
- * Pass `solutionLabel` (and optionally `solutionNote`) to render a yellow
- * "Demovariant" banner - used by the comparison demo /anmal-dig3. Omit them for
- * a clean, live page (the current /anmal-dig2).
- *
- * NOTE: deliberately does NOT touch apps/public-site/src/pages/anmal-dig.tsx.
+ * This once carried a "Demovariant" banner and a link between competing
+ * implementations (/anmal-dig, /anmal-dig2, /anmal-dig3). Only one survived;
+ * it is /anmal-dig now, and the banner rendered only for variants that no
+ * longer exist, so it has gone with them.
  */
-export function AnmalDemoLayout({
-  solutionLabel,
-  solutionNote,
-  children,
-}: {
-  /** When provided, a yellow "Demovariant" banner renders. Omit for the live page. */
-  solutionLabel?: string;
-  solutionNote?: string;
-  children: ReactNode;
-}) {
+export function AnmalDemoLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      {/* Demo banner - only on comparison variants (e.g. /anmal-dig3) */}
-      {solutionLabel && (
-        <section className="bg-amber-50 border-b border-amber-200">
-          <div className="container-page py-2.5 text-center text-sm text-amber-900">
-            <span className="font-semibold">Demovariant:</span> {solutionLabel}
-            {solutionNote ? <> - {solutionNote} </> : null}{" "}
-            <Link
-              to="/anmal-dig"
-              className="font-semibold underline hover:text-amber-700"
-            >
-              nuvarande /anmal-dig
-            </Link>
-          </div>
-        </section>
-      )}
-
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
         <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />

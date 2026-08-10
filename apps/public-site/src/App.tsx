@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ErrorBoundary } from "@/components/error-boundary";
@@ -14,7 +14,6 @@ import NotFoundPage from "@/pages/not-found";
 
 /* Lazy - code-split per route */
 const AnmalDigPage = lazy(() => import("@/pages/anmal-dig"));
-const AnmalDig2Page = lazy(() => import("@/pages/anmal-dig2"));
 const ArbetssokandePage = lazy(() => import("@/pages/arbetssokande"));
 const BridgePage = lazy(() => import("@/pages/bridge"));
 const CookiepolicyPage = lazy(() => import("@/pages/cookiepolicy"));
@@ -80,7 +79,12 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/anmal-dig" element={<AnmalDigPage />} />
-              <Route path="/anmal-dig2" element={<AnmalDig2Page />} />
+              {/* Renamed from /anmal-dig2. Handled here as well as at the host,
+                  so the redirect survives a change of hosting. */}
+              <Route
+                path="/anmal-dig2"
+                element={<Navigate to="/anmal-dig" replace />}
+              />
               <Route path="/arbetssokande" element={<ArbetssokandePage />} />
               <Route path="/bridge" element={<BridgePage />} />
               <Route path="/cookiepolicy" element={<CookiepolicyPage />} />

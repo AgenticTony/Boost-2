@@ -51,7 +51,7 @@ export function BridgeSection() {
                   asChild
                   className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full h-12 px-8 shadow-lg shadow-brand-gold/20 hover:shadow-brand-gold/40 hover:scale-[1.02] transition-all duration-300"
                 >
-                  <Link to="/anmal-dig2">
+                  <Link to="/anmal-dig">
                     Anmäl dig till Bridge
                     <ArrowRight className="h-4 w-4" />
                   </Link>
