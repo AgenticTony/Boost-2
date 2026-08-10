@@ -1,20 +1,8 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
-
-type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;
-
-const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
-  ({ className, ...props }, ref) => (
-    <label
-      ref={ref}
-      className={cn(
-        "block text-sm font-medium text-text mb-1.5 select-none",
-        className,
-      )}
-      {...props}
-    />
-  ),
-);
-Label.displayName = "Label";
-
-export { Label };
+/**
+ * Re-export of the shared design system.
+ *
+ * The implementation lives in packages/ui so both apps render the same
+ * component. This shim keeps the existing `@/components/ui/x` imports
+ * working, so call sites did not have to change.
+ */
+export { Label } from "@boost/ui";

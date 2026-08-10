@@ -53,7 +53,7 @@ export function BridgeSection() {
                 >
                   <Link to="/anmal-dig2">
                     Anmäl dig till Bridge
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </div>

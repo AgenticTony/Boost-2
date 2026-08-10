@@ -92,7 +92,7 @@ export function EmbedConsent({
         className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-8 h-12 shadow-lg shadow-brand-red/25 transition-all duration-300"
       >
         {buttonLabel}
-        <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+        <ExternalLink className="h-4 w-4" aria-hidden="true" />
       </Button>
       {fallback && (
         <p className="mt-6 text-sm text-text-muted leading-relaxed max-w-md mx-auto">

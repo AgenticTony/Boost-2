@@ -92,7 +92,7 @@ export default function ArbetssokandePage() {
               className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:shadow-brand-red/40 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/anmal-dig2">
-                Anmäl dig här <ArrowRight className="ml-2 h-4 w-4" />
+                Anmäl dig här <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </ScrollReveal>
@@ -209,7 +209,7 @@ export default function ArbetssokandePage() {
               className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/anmal-dig2">
-                Anmäl dig idag <ArrowRight className="ml-2 h-4 w-4" />
+                Anmäl dig idag <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </ScrollReveal>

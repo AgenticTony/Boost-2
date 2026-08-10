@@ -157,7 +157,7 @@ export default function VanligaFragorPage() {
                 className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
               >
                 <Link to="/kontakt">
-                  Kontakta oss <ArrowRight className="ml-2 h-4 w-4" />
+                  Kontakta oss <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button
@@ -165,7 +165,7 @@ export default function VanligaFragorPage() {
                 className="border-2 border-white/30 text-white hover:bg-white/10 rounded-full px-10 h-14 font-display bg-transparent transition-all duration-300"
               >
                 <Link to="/anmal-dig2">
-                  Anmäl dig <ArrowRight className="ml-2 h-4 w-4" />
+                  Anmäl dig <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>

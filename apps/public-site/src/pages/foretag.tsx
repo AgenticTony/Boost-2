@@ -148,7 +148,7 @@ export default function ForetagPage() {
               className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/kontakt?amne=foretag">
-                Berätta om ert uppdrag <ArrowRight className="ml-2 h-4 w-4" />
+                Berätta om ert uppdrag <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -209,7 +209,7 @@ export default function ForetagPage() {
                 className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
               >
                 <a href="mailto:kathe.andersson@boostbyfcr.se">
-                  Skicka ett mejl <ArrowRight className="ml-2 h-4 w-4" />
+                  Skicka ett mejl <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
               <Button

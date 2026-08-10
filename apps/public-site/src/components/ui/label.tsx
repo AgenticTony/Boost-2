@@ -1,20 +1,8 @@
-"use client"
-
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
-
-function Label({ className, ...props }: React.ComponentProps<"label">) {
-  return (
-    <label
-      data-slot="label"
-      className={cn(
-        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-export { Label }
+/**
+ * Re-export of the shared design system.
+ *
+ * The implementation lives in packages/ui so both apps render the same
+ * component. This shim keeps the existing `@/components/ui/x` imports
+ * working, so call sites did not have to change.
+ */
+export { Label } from "@boost/ui";

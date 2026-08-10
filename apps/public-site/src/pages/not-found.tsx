@@ -41,7 +41,7 @@ export default function NotFoundPage() {
             >
               <Link to="/">
                 Tillbaka till startsidan
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </ScrollReveal>
