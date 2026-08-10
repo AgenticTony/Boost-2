@@ -36,8 +36,7 @@ export function AuthHero() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage:
-            "url('/images/deltagare_boostbyfcr_pa_trappa.jpg')",
+          backgroundImage: "url('/images/deltagare_boostbyfcr_pa_trappa.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-brand-navy/80" />
@@ -48,7 +47,10 @@ export function AuthHero() {
           <img
             src="/images/logo_boostbyfcr_dark.png"
             alt="Boost by FC Rosengård"
-            className="h-10 mb-8"
+            className="h-10 w-auto mb-8"
+            width={847}
+            height={323}
+            decoding="async"
           />
           <p className="text-brand-gold text-sm font-medium mb-4 tracking-wider">
             ✦ SEDAN 2003
