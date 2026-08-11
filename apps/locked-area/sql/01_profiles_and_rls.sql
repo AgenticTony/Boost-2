@@ -66,7 +66,12 @@ create trigger on_auth_user_created
 
 -- 5. Grant permissions
 -- Only authenticated users get access; anon has no business here.
--- INSERT is handled by the SECURITY DEFINER trigger, so we don't grant it.
+--
+-- Note this grant does NOT define the whole picture. Supabase applies
+-- default privileges to every new table in `public`, so `authenticated`
+-- already holds DELETE, INSERT, REFERENCES, TRIGGER and TRUNCATE by the
+-- time this line runs. Withholding a privilege here does not remove it.
+-- 02 narrows UPDATE to two columns; 04 revokes the rest.
 grant select, update on public.profiles to authenticated;
 
 -- 6. Bootstrap first admin
