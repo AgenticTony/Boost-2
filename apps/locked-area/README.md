@@ -63,7 +63,18 @@ policies call it inside `USING`/`WITH CHECK`, and Postgres checks that
 privilege against the querying role. Supabase's linter still reports it —
 that finding is a known false positive here, not something to "fix".
 
-Run them in order. 02 and 03 are safe to re-run; 01 is not idempotent on
+`04_restrict_profiles_grants.sql` then strips the table grants Supabase
+applies by default. A new table in `public` gives `authenticated` the full
+set — `DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE` — so
+`profiles` had all of them from the moment 01 created it, regardless of what
+01's own `grant` line says. 04 revokes everything and grants back only
+`SELECT` plus `UPDATE (approved, denied)`.
+
+Most of those were held shut by RLS rather than by the grant. `TRUNCATE` was
+not: it is never subject to row level security, so no policy on this table
+could have refused it.
+
+Run them in order. 02, 03 and 04 are safe to re-run; 01 is not idempotent on
 its policies, so if it errors on a second run, skip to 02, which
 recreates them anyway.
 
@@ -79,6 +90,32 @@ This is deliberately a SQL Editor operation. After `02`, `is_admin` is not
 writable through the public API by anyone — a compromised admin session
 cannot mint more admins. The SQL Editor runs as the table owner and is
 unaffected by those grants.
+
+**Approval is not the only gate.** Supabase also requires a confirmed email
+before the account can sign in, and on a fresh project the confirmation mail
+will not arrive: Site URL still points at `localhost`, and the built-in SMTP
+sender is rate-limited and frequently filtered as spam. The first account
+therefore stalls even after the `UPDATE` above.
+
+Confirm it in the same SQL Editor session:
+
+```sql
+UPDATE auth.users SET email_confirmed_at = coalesce(email_confirmed_at, now())
+WHERE email = 'your-email@example.com';
+```
+
+Do this **for the bootstrap account only**. It is the one account that cannot
+be unblocked any other way. Before anyone else registers, fix the cause
+instead:
+
+- **Authentication → URL Configuration** — set Site URL and add the deployed
+  origin as a Redirect URL, or confirmation and password-reset links resolve
+  to `localhost`. `auth-provider.tsx` builds the reset link from
+  `window.location.origin`, but Supabase validates it against this list.
+- **Authentication → SMTP** — point it at a real provider. The contact form
+  already uses Resend, so the credentials exist.
+
+Until both are done, no one but the bootstrap admin can complete a signup.
 
 ### Edge Function: `delete-user`
 
@@ -121,6 +158,63 @@ plumbing around it.
 
 Removing the auth user also removes the profile row: `profiles.id` references
 `auth.users` with `on delete cascade`.
+
+### Edge Function: `hygraph-exercises`
+
+The exercise library is members-only, and Hygraph reads need a token.
+`public-site` queries Hygraph straight from the browser, which is right there
+because that content is public. Doing the same here would ship the endpoint and
+token in the JS bundle, so anyone could read the locked material without ever
+signing in. The token stays server-side and every read passes through this
+function, behind the same approval check as the rest of the app.
+
+```bash
+supabase functions deploy hygraph-exercises --project-ref <your-project-ref>
+supabase secrets set HYGRAPH_ENDPOINT="<Content API endpoint>" HYGRAPH_TOKEN="<BoostApp_Local token>"
+```
+
+**The secret names differ from `.env`.** The values live in
+`apps/locked-area/.env` as `HYGRAPH_URL` and `HYGRAPH_TOKEN_LOCKED`, commented
+out and deliberately off the `VITE_` prefix — anything prefixed `VITE_` is
+inlined verbatim into the browser bundle, which is exactly how the token would
+leak. The function reads `HYGRAPH_ENDPOINT` and `HYGRAPH_TOKEN`. Setting them
+under the `.env` names looks correct and does nothing.
+
+Unlike the Vite variables, Edge Function secrets take effect immediately — no
+redeploy.
+
+**Reading the failure.** The function returns a distinct code and Swedish
+message per state, but the library page only branches on one of them —
+`adapter.ts` exposes `isNotConfigured` (`code === "not_configured"`) and
+nothing else, so every other code renders the same red message. When
+diagnosing, read the response, not the screen:
+
+| Response | Cause | What the page shows |
+|---|---|---|
+| `503 not_configured` | `HYGRAPH_ENDPOINT`/`HYGRAPH_TOKEN` unset | "Inga övningar publicerade ännu" (neutral) |
+| `401 unauthenticated` | no valid session reached the function | "Kunde inte ladda övningar" (red) |
+| `403 not_approved` | signed in, but `approved` is false | "Kunde inte ladda övningar" (red) |
+| `502 upstream_error` | Hygraph rejected the query | "Kunde inte ladda övningar" (red) |
+
+Three different causes, one message. `403` in particular is a normal state for
+a pending member, not a fault, and it currently reads as a system error.
+
+Check it directly rather than guessing:
+
+```bash
+curl -s -X POST "https://<project-ref>.supabase.co/functions/v1/hygraph-exercises" \
+  -H "Content-Type: application/json" -d '{"query":"listExercises"}'
+```
+
+An empty list with no error means the query worked and returned nothing —
+`exercise-queries.ts` asks for `stage: PUBLISHED`, so drafts are invisible.
+
+**`verify_jwt` must be off** on both functions. Browsers send the CORS preflight
+`OPTIONS` with no `Authorization` header, so platform-level JWT verification
+rejects it and the real request is never sent — surfacing as the opaque
+"Failed to send a request to the Edge Function". Authentication happens inside
+each function instead, reading `approved`/`is_admin` from the database rather
+than trusting any claim, which is the stronger check anyway.
 
 ### Development
 
