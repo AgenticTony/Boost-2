@@ -62,7 +62,7 @@ export default function CookiepolicyPage() {
       {seo}
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-brand-navy text-white">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <h1 className="mb-4 text-4xl font-display font-extrabold leading-tight md:text-5xl lg:text-[3.5rem]">
             Cookiepolicy

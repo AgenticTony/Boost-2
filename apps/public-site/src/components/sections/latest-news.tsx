@@ -37,7 +37,7 @@ export function LatestNews() {
         <div className="flex items-end justify-between mb-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="h-1 w-8 rounded-full bg-brand-red" />
+              <span className="h-1 w-8 rounded-full bg-brand-navy" />
               <p className="text-sm font-body font-medium text-brand-navy tracking-widest uppercase">
                 Aktuellt
               </p>

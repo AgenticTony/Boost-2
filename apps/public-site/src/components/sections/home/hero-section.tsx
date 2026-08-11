@@ -37,7 +37,7 @@ export function HeroSection() {
     <section className="relative bg-brand-navy text-white overflow-hidden">
       {/* Visible decorative blob (opacity 0.12, not invisible) */}
       <div
-        className="pointer-events-none absolute -top-20 right-0 w-[600px] h-[600px] rounded-full bg-brand-red/12 blur-[120px]"
+        className="pointer-events-none absolute -top-20 right-0 w-[600px] h-[600px] rounded-full bg-brand-gold/12 blur-[120px]"
         aria-hidden="true"
       />
 
@@ -74,9 +74,9 @@ export function HeroSection() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 text-base shadow-lg shadow-brand-red/25 hover:shadow-brand-red/40 hover:scale-[1.02] transition-all duration-300"
+                  className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full px-10 h-14 text-base shadow-lg shadow-brand-gold/25 hover:shadow-brand-gold/40 hover:scale-[1.02] transition-all duration-300"
                 >
-                  <Link to="/anmal-dig2">Anmälan</Link>
+                  <Link to="/anmal-dig">Anmälan</Link>
                 </Button>
                 <Button
                   asChild

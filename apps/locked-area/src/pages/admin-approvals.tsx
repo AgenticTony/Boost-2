@@ -42,9 +42,9 @@ function ConfirmDelete({
       aria-labelledby="confirm-delete-title"
     >
       <Card className="w-full max-w-md p-8 text-center shadow-lg">
-        <div className="w-12 h-12 rounded-input bg-brand-red-light flex items-center justify-center mx-auto mb-4">
+        <div className="w-12 h-12 rounded-input bg-brand-gold/15 flex items-center justify-center mx-auto mb-4">
           <AlertTriangle
-            className="w-6 h-6 text-brand-red"
+            className="w-6 h-6 text-brand-navy"
             aria-hidden="true"
           />
         </div>

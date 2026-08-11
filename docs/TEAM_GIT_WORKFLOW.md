@@ -33,7 +33,7 @@ Innan du kan följa stegen nedan måste projektet ligga på din dator.
    ```
 5. Installera paketen i den app du ska jobba i (första gången):
    ```bash
-   cd apps/public-site     # eller apps/locked-area, apps/contact-worker
+   cd apps/public-site     # eller apps/locked-area
    npm install
    ```
 
@@ -174,7 +174,6 @@ Då är programmet inte installerat. Fråga Anthony eller Robert om hjälp.
 ```
 apps/public-site/     ← ANTHONY (P2)
 apps/locked-area/     ← MOHAND (P4)
-apps/contact-worker/  ← MOHAND (P4)
 apps/cms/             ← MARCUS (P1) + ROBERT (P3)
 .github/workflows/    ← MOHAND (P4)
 docs/                 ← ALLA

@@ -86,9 +86,9 @@ export default function ResetPassword() {
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center p-6 font-body">
         <Card className="w-full max-w-md p-8 text-center shadow-md">
-          <div className="w-12 h-12 rounded-input bg-brand-red-light flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 rounded-input bg-brand-gold/15 flex items-center justify-center mx-auto mb-4">
             <AlertTriangle
-              className="w-6 h-6 text-brand-red"
+              className="w-6 h-6 text-brand-navy"
               aria-hidden="true"
             />
           </div>
@@ -122,7 +122,7 @@ export default function ResetPassword() {
           </p>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-brand-red hover:text-brand-red/80 text-sm font-medium"
+            className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-navy/80 text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Gå till inloggning

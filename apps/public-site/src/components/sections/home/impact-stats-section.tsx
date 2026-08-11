@@ -14,13 +14,13 @@ export function ImpactStatsSection() {
           <div className="text-center relative">
             {/* Bullseye circle behind number */}
             <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-52 md:h-52 rounded-full border-2 border-brand-red/20 pointer-events-none"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-52 md:h-52 rounded-full border-2 border-brand-navy/20 pointer-events-none"
               aria-hidden="true"
             />
             <p className="relative text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tighter leading-none">
               <CountUp target={7500} duration={2} className="text-white" />
             </p>
-            <div className="relative mt-3 h-px w-10 bg-brand-red/60 mx-auto mb-3" />
+            <div className="relative mt-3 h-px w-10 bg-brand-navy/60 mx-auto mb-3" />
             <p className="relative text-white/70 text-sm md:text-base leading-relaxed max-w-xs mx-auto">
               unga har varit hos oss sedan starten 2003
             </p>
@@ -45,8 +45,8 @@ export function ImpactStatsSection() {
         {/* Supporting stats */}
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-white/75 text-sm">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-red/60" />8 av 10
-            nöjda deltagare
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-navy/60" />8 av
+            10 nöjda deltagare
           </span>
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-white/30" />

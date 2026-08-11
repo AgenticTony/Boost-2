@@ -68,7 +68,7 @@ export function TreeRootsConnector() {
         stroke="currentColor"
         strokeWidth="1.5"
         opacity="0.10"
-        className="text-brand-red"
+        className="text-brand-navy"
       />
       {/* Branch right */}
       <path
@@ -76,7 +76,7 @@ export function TreeRootsConnector() {
         stroke="currentColor"
         strokeWidth="1.5"
         opacity="0.10"
-        className="text-brand-red"
+        className="text-brand-navy"
       />
 
       {/* Root tendrils at base */}

@@ -80,6 +80,13 @@ export function ResilientImage({
   }
 
   return (
-    <ImageWithFallback key={src} src={src} alt={alt} className={className} width={width} height={height} />
+    <ImageWithFallback
+      key={src}
+      src={src}
+      alt={alt}
+      className={className}
+      width={width}
+      height={height}
+    />
   );
 }

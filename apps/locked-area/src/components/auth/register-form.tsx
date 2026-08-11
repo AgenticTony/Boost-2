@@ -143,7 +143,7 @@ export function RegisterForm({
         <button
           type="button"
           onClick={onLoginClick}
-          className="text-brand-red hover:text-brand-red/80 font-medium"
+          className="text-brand-navy hover:text-brand-navy/80 font-medium"
         >
           Logga in
         </button>

@@ -34,7 +34,7 @@ function ResourceCard({
       <div className="bg-white rounded-2xl border border-border/60 overflow-hidden hover:shadow-lg transition-all duration-300 h-full">
         <div className="p-6 md:p-8">
           <div className="flex items-start gap-4 mb-4">
-            <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-brand-red text-brand-navy shrink-0">
+            <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-brand-navy text-brand-navy shrink-0">
               <Icon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -64,7 +64,7 @@ function ResourceCard({
                 href={resource.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-brand-navy/80 bg-brand-red hover:bg-brand-red/90 px-4 py-2 rounded-full font-display transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-white/90 bg-brand-navy hover:bg-brand-navy/90 px-4 py-2 rounded-full font-display transition-colors"
               >
                 <Download className="h-4 w-4" /> Ladda ner
               </a>
@@ -98,11 +98,11 @@ export default function ResurserPage() {
       {seo}
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red-bright tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-gold tracking-widest uppercase mb-4">
               Metodboken
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold leading-tight max-w-2xl">

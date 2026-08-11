@@ -16,7 +16,7 @@ const footerSections = [
     heading: "Arbetsgivare",
     links: [
       { href: "/foretag", label: "Samarbeta med oss" },
-      { href: "/anmal-dig2", label: "Anmälan" },
+      { href: "/anmal-dig", label: "Anmälan" },
     ],
   },
   {
@@ -75,7 +75,7 @@ export function Footer() {
             </p>
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm text-white/70">
-                <MapPin className="h-4 w-4 text-brand-red-bright" />
+                <MapPin className="h-4 w-4 text-brand-gold" />
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Norra+Gr%C3%A4ngesbergsgatan+15%2C+214+50+Malm%C3%B6"
                   target="_blank"
@@ -86,7 +86,7 @@ export function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2 text-sm text-white/70">
-                <Phone className="h-4 w-4 text-brand-red-bright" />
+                <Phone className="h-4 w-4 text-brand-gold" />
                 <a
                   href="tel:+46709921766"
                   className="hover:text-white transition-colors"
@@ -95,7 +95,7 @@ export function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2 text-sm text-white/70">
-                <Mail className="h-4 w-4 text-brand-red-bright" />
+                <Mail className="h-4 w-4 text-brand-gold" />
                 <a
                   href="mailto:info@boostbyfcr.se"
                   className="hover:text-white transition-colors"

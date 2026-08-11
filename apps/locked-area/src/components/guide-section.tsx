@@ -6,7 +6,15 @@ interface GuideStep {
   description: string;
 }
 
-export const GuideSection = ({ title, subtitle, steps }: { title: string; subtitle: string; steps: GuideStep[] }) => {
+export const GuideSection = ({
+  title,
+  subtitle,
+  steps,
+}: {
+  title: string;
+  subtitle: string;
+  steps: GuideStep[];
+}) => {
   const [openStep, setOpenStep] = useState(1);
 
   return (
@@ -14,15 +22,22 @@ export const GuideSection = ({ title, subtitle, steps }: { title: string; subtit
       <div className="container-page">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <span className="text-brand-navy text-sm font-medium uppercase tracking-wider">Guide</span>
+            <span className="text-brand-navy text-sm font-medium uppercase tracking-wider">
+              Guide
+            </span>
             <h2 className="text-text text-3xl font-bold mt-2 mb-4">{title}</h2>
             <p className="text-text-muted">{subtitle}</p>
           </div>
           <div className="space-y-3">
             {steps.map((step, index) => (
-              <div key={index} className="border border-border rounded-card overflow-hidden">
+              <div
+                key={index}
+                className="border border-border rounded-card overflow-hidden"
+              >
                 <button
-                  onClick={() => setOpenStep(openStep === index + 1 ? 0 : index + 1)}
+                  onClick={() =>
+                    setOpenStep(openStep === index + 1 ? 0 : index + 1)
+                  }
                   className="w-full flex items-center justify-between p-5 text-left hover:bg-surface-dark/5 transition-colors"
                 >
                   <div className="flex items-center gap-4">
@@ -39,7 +54,9 @@ export const GuideSection = ({ title, subtitle, steps }: { title: string; subtit
                 </button>
                 {openStep === index + 1 && (
                   <div className="px-5 pb-5">
-                    <p className="text-text-muted text-sm leading-relaxed ml-12">{step.description}</p>
+                    <p className="text-text-muted text-sm leading-relaxed ml-12">
+                      {step.description}
+                    </p>
                   </div>
                 )}
               </div>

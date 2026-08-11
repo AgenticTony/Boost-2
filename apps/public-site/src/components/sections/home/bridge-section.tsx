@@ -13,7 +13,7 @@ export function BridgeSection() {
       <section className="relative bg-brand-navy text-white overflow-hidden">
         {/* Visible red organic shape */}
         <div
-          className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-red/15 blur-[80px]"
+          className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-navy/10 blur-[80px]"
           aria-hidden="true"
         />
 
@@ -49,11 +49,11 @@ export function BridgeSection() {
               <div className="mt-8">
                 <Button
                   asChild
-                  className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full h-12 px-8 shadow-lg shadow-brand-red/20 hover:shadow-brand-red/40 hover:scale-[1.02] transition-all duration-300"
+                  className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full h-12 px-8 shadow-lg shadow-brand-gold/20 hover:shadow-brand-gold/40 hover:scale-[1.02] transition-all duration-300"
                 >
-                  <Link to="/anmal-dig2">
+                  <Link to="/anmal-dig">
                     Anmäl dig till Bridge
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </div>
@@ -76,21 +76,17 @@ export function BridgeSection() {
                 <div className="grid grid-cols-3 gap-0 divide-x divide-white/10">
                   {[
                     {
-                      icon: <Users className="h-5 w-5 text-brand-red-bright" />,
+                      icon: <Users className="h-5 w-5 text-brand-gold" />,
                       value: "18-29",
                       sub: "år",
                     },
                     {
-                      icon: (
-                        <Landmark className="h-5 w-5 text-brand-red-bright" />
-                      ),
+                      icon: <Landmark className="h-5 w-5 text-brand-gold" />,
                       value: "ESF",
                       sub: "finansierat",
                     },
                     {
-                      icon: (
-                        <Handshake className="h-5 w-5 text-brand-red-bright" />
-                      ),
+                      icon: <Handshake className="h-5 w-5 text-brand-gold" />,
                       value: "AF",
                       sub: "samarbete",
                     },

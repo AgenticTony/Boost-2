@@ -20,9 +20,9 @@ const ACCENTS = {
     wash: "bg-brand-gold/5",
   },
   red: {
-    eyebrow: "text-brand-red",
-    tile: "bg-brand-red/10 text-brand-red",
-    wash: "bg-brand-red/5",
+    eyebrow: "text-brand-navy",
+    tile: "bg-brand-navy/10 text-brand-navy",
+    wash: "bg-brand-navy/5",
   },
 } as const;
 

@@ -44,17 +44,17 @@ const ArticleCard = ({
   rating,
   tags,
 }: ArticleCardProps) => (
-  <article className="bg-white border border-border rounded-card p-6 hover:border-brand-red/30 transition-all duration-300 shadow-sm group cursor-pointer flex flex-col">
+  <article className="bg-white border border-border rounded-card p-6 hover:border-brand-navy/30 transition-all duration-300 shadow-sm group cursor-pointer flex flex-col">
     <div className="flex items-start justify-between mb-4">
-      <div className="w-12 h-12 bg-brand-red/10 rounded-input flex items-center justify-center">
-        <BookOpen className="w-6 h-6 text-brand-red" />
+      <div className="w-12 h-12 bg-brand-navy/10 rounded-input flex items-center justify-center">
+        <BookOpen className="w-6 h-6 text-brand-navy" />
       </div>
       <span className="px-3 py-1 bg-brand-navy/10 text-brand-navy text-xs font-medium rounded-pill">
         {category}
       </span>
     </div>
 
-    <h3 className="text-text font-display font-semibold text-lg mb-2 group-hover:text-brand-red transition-colors">
+    <h3 className="text-text font-display font-semibold text-lg mb-2 group-hover:text-brand-navy transition-colors">
       {title}
     </h3>
     <p className="text-text-muted text-sm mb-4 leading-relaxed line-clamp-2">
@@ -88,7 +88,7 @@ const ArticleCard = ({
           <span>{rating}</span>
         </div>
       </div>
-      <ChevronRight className="w-5 h-5 text-text-muted group-hover:text-brand-red transition-colors" />
+      <ChevronRight className="w-5 h-5 text-text-muted group-hover:text-brand-navy transition-colors" />
     </div>
   </article>
 );

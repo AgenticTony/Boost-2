@@ -71,7 +71,7 @@ export function EmbedConsent({
 
   return (
     <div className="px-6 py-10 md:px-10 md:py-12 text-center">
-      <p className="text-xs font-body font-medium text-brand-red tracking-widest uppercase mb-3">
+      <p className="text-xs font-body font-medium text-brand-navy tracking-widest uppercase mb-3">
         Ett steg kvar
       </p>
       <h3 className="text-xl md:text-2xl font-display font-extrabold text-text mb-3">
@@ -89,10 +89,10 @@ export function EmbedConsent({
       </p>
       <Button
         onClick={accept}
-        className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-8 h-12 shadow-lg shadow-brand-red/25 transition-all duration-300"
+        className="bg-brand-navy text-white hover:bg-brand-navy/90 font-display font-semibold rounded-full px-8 h-12 shadow-lg shadow-brand-navy/25 transition-all duration-300"
       >
         {buttonLabel}
-        <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+        <ExternalLink className="h-4 w-4" aria-hidden="true" />
       </Button>
       {fallback && (
         <p className="mt-6 text-sm text-text-muted leading-relaxed max-w-md mx-auto">

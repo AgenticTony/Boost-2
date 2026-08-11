@@ -4,11 +4,13 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "./button";
 
 describe("Button", () => {
-  it("renders with default variant (brand-red)", () => {
+  it("renders with default variant (brand-navy)", () => {
     render(<Button>Click me</Button>);
     const btn = screen.getByRole("button", { name: "Click me" });
     expect(btn).toBeInTheDocument();
-    expect(btn.className).toContain("bg-brand-red");
+    // Navy is the primary action colour. Red is reserved for the danger
+    // variant, so it can actually signal danger.
+    expect(btn.className).toContain("bg-brand-navy");
   });
 
   it("applies variant classes", () => {
@@ -61,6 +63,6 @@ describe("Button", () => {
     const link = screen.getByRole("link");
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute("href", "/test");
-    expect(link.className).toContain("bg-brand-red");
+    expect(link.className).toContain("bg-brand-navy");
   });
 });

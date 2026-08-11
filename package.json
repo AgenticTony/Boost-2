@@ -1,6 +1,13 @@
 {
   "name": "boost-by-fcr-monorepo",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "npm run build:public && npm run build:locked",
     "build:public": "cd apps/public-site && npm run build",
@@ -13,8 +20,9 @@
     "verify:locked": "cd apps/locked-area && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1"
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vercel/node": "^5.0.0"
   }
 }

@@ -79,7 +79,7 @@ describe("KontaktPage (Contact form)", () => {
   });
 
   it("shows success state after valid submission", async () => {
-    vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
+    vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({

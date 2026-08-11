@@ -34,6 +34,12 @@ export function Header() {
             src="/images/logo_boostbyfcr_dark.png"
             alt="Boost by FC Rosengård"
             className="h-8 w-auto"
+            /* Intrinsic size. CSS still decides how big it renders; these let
+               the browser reserve the right box before the file arrives,
+               instead of reflowing the header once it does. */
+            width={847}
+            height={323}
+            decoding="async"
           />
         </Link>
 

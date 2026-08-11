@@ -58,7 +58,7 @@ export default function ForgotPassword() {
           </p>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-brand-red hover:text-brand-red/80 text-sm font-medium"
+            className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-navy/80 text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Tillbaka till inloggning

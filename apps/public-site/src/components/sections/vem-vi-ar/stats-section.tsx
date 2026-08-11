@@ -31,7 +31,7 @@ export function StatsSection() {
             {stats.map((stat, i) => (
               <ScrollReveal key={stat.label} delay={i * 0.1} direction="right">
                 <div className="rounded-2xl bg-white/[0.07] backdrop-blur-sm border border-white/10 p-5">
-                  <p className="text-3xl md:text-4xl font-display font-extrabold text-brand-red-bright tracking-tight">
+                  <p className="text-3xl md:text-4xl font-display font-extrabold text-brand-gold tracking-tight">
                     {stat.number ? <CountUp target={stat.number} /> : stat.text}
                   </p>
                   <p className="mt-1.5 text-white/60 text-sm">{stat.label}</p>

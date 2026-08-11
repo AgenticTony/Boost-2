@@ -57,7 +57,7 @@ export function TeamSection() {
                   <h3 className="font-display font-semibold text-lg text-text mb-1">
                     {member.name}
                   </h3>
-                  <p className="text-sm text-brand-red font-medium mb-3">
+                  <p className="text-sm text-brand-navy font-medium mb-3">
                     {member.title}
                   </p>
                   {member.email && (
@@ -73,9 +73,7 @@ export function TeamSection() {
             ))}
           </div>
         ) : (
-          <p className="text-text-muted">
-            Teaminformation uppdateras.
-          </p>
+          <p className="text-text-muted">Teaminformation uppdateras.</p>
         )}
       </div>
     </section>

@@ -363,8 +363,8 @@ describe("createHygraphAdapter", () => {
     expect(warnSpy).toHaveBeenCalled();
   });
 
-  it("submitContact falls back to the deployed worker when VITE_CONTACT_WORKER_URL is unset", async () => {
-    vi.stubEnv("VITE_CONTACT_WORKER_URL", "");
+  it("submitContact falls back to same-origin /api/contact when VITE_CONTACT_ENDPOINT is unset", async () => {
+    vi.stubEnv("VITE_CONTACT_ENDPOINT", "");
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ success: true, id: "fb" }),
@@ -379,7 +379,7 @@ describe("createHygraphAdapter", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://contact-worker.moh17670s.workers.dev",
+      "/api/contact",
       expect.objectContaining({ method: "POST" }),
     );
     expect(result).toEqual({ success: true, delivered: true });
@@ -395,8 +395,8 @@ describe("createHygraphAdapter", () => {
     message: "Testmeddelande",
   };
 
-  it("submitContact POSTs to VITE_CONTACT_WORKER_URL and reports delivered on success", async () => {
-    vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
+  it("submitContact POSTs to the configured endpoint and reports delivered on success", async () => {
+    vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ success: true, id: "abc" }),
@@ -420,10 +420,12 @@ describe("createHygraphAdapter", () => {
   });
 
   it("submitContact reports not delivered when the worker responds non-2xx", async () => {
-    vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
+    vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) }),
+      vi
+        .fn()
+        .mockResolvedValue({ ok: false, status: 500, json: async () => ({}) }),
     );
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
@@ -436,8 +438,11 @@ describe("createHygraphAdapter", () => {
   });
 
   it("submitContact reports not delivered when the network call throws", async () => {
-    vi.stubEnv("VITE_CONTACT_WORKER_URL", "https://worker.test/submit");
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")));
+    vi.stubEnv("VITE_CONTACT_ENDPOINT", "https://worker.test/submit");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new Error("network down")),
+    );
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     const result = await makeAdapter().submitContact(contactPayload);

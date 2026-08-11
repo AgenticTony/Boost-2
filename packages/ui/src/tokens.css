@@ -1,0 +1,117 @@
+/*
+ * Boost by FCR — brand tokens.
+ *
+ * Single source of truth for both apps. Previously this block was copied
+ * into each app's index.css; the copies happened to be identical, but
+ * nothing kept them that way.
+ */
+
+@theme {
+  /* Logo palette from Anna: #072D59 (navy), #C0C7DA (light blue), #E04832 (warm red) */
+  --color-brand-navy: #072D59;
+  /* Two reds, split by contrast contract - do not swap them:
+     - brand-red is the SOLID-FILL red. White text on it = 5.28:1 (AA).
+       Use for buttons, badges, step circles - anything with white text on top.
+     - brand-red-bright is the RED-ON-NAVY text colour. On #072D59 = 6.33:1,
+       and on the white/10 overlay (#20426A) = 4.72:1, so it clears AA even at
+       12px (eyebrows, footer icons, stat numbers). It is far too light to sit
+       behind white text - never use it as a background fill. */
+  --color-brand-red: #C93320;
+  --color-brand-red-bright: #FF9280;
+  --color-brand-red-light: #FEF0ED;
+  --color-brand-gold: #E8B339;
+  --color-brand-blue-light: #C0C7DA;
+  --color-surface: #FAF8F5;
+  --color-surface-dark: #072D59;
+  --color-text: #333333;
+  --color-text-muted: #555B66;
+  --color-success: #4CAF50;
+  --color-error: #B91C1C;
+  --color-border: #E5E7EB;
+
+  /* Neutral surface tokens.
+     These were referenced by components long before they were defined, so
+     `bg-muted`, `bg-card`, `text-muted-foreground` and `ring-foreground/10`
+     generated no CSS at all under Tailwind v4 - the classes were simply
+     dropped. The visible consequence was that every skeleton loader
+     (App.tsx, nyheter, team-section, lediga-tjanster, resurser) painted no
+     background and so rendered as blank space, the tinted section panels on
+     the policy pages came out untinted, and the outline/ghost button
+     variants had no hover state.
+     Mapped onto the existing palette so this restores the intended look
+     rather than introducing a new one: muted-foreground and card-foreground
+     are the same values as text-muted and text. */
+  --color-muted: #EFEBE5;
+  --color-muted-foreground: #555B66;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #333333;
+  --color-foreground: #333333;
+
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+
+  --breakpoint-xs: 375px;
+
+  --radius-card: 0.75rem;
+  --radius-input: 0.75rem;
+  --radius-pill: 1.5rem;
+  --radius-cta: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+
+  --spacing-container: 1280px;
+
+  --animate-fade-up: fade-up 0.3s ease-out forwards;
+
+  --animate-float-subtle: float-subtle 6s ease-in-out infinite;
+  --animate-drift: drift 12s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-hero-gradient: hero-gradient 8s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 8s linear forwards;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(15px, -8px) scale(1.02); }
+    66% { transform: translate(-10px, 5px) scale(0.98); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.08); }
+  }
+
+  @keyframes hero-gradient {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes ken-burns {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}

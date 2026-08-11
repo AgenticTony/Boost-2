@@ -86,11 +86,11 @@ export default function ForetagPage() {
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
         </div>
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-red/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 [mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_55%)] -left-32 h-80 w-80 rounded-full bg-brand-navy/10 blur-3xl" />
         <div className="container-page relative py-20 md:py-28">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red-bright tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-gold tracking-widest uppercase mb-4">
               För arbetsgivare
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-display font-extrabold leading-tight mb-4">
@@ -118,7 +118,7 @@ export default function ForetagPage() {
             </p>
           </ScrollReveal>
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-navy tracking-widest uppercase mb-4">
               Vårt erbjudande
             </p>
             <h2 className="text-3xl md:text-[2.75rem] font-display font-extrabold text-text leading-tight mb-12">
@@ -145,10 +145,10 @@ export default function ForetagPage() {
           <div className="mt-10 text-center">
             <Button
               asChild
-              className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
+              className="bg-brand-navy text-white hover:bg-brand-navy/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-navy/25 hover:scale-[1.02] transition-all duration-300"
             >
               <Link to="/kontakt?amne=foretag">
-                Berätta om ert uppdrag <ArrowRight className="ml-2 h-4 w-4" />
+                Berätta om ert uppdrag <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -159,7 +159,7 @@ export default function ForetagPage() {
       <section className="py-16 md:py-24 bg-surface">
         <div className="container-page">
           <ScrollReveal>
-            <p className="text-xs font-body font-medium text-brand-red tracking-widest uppercase mb-4">
+            <p className="text-xs font-body font-medium text-brand-navy tracking-widest uppercase mb-4">
               Rekrytering
             </p>
             <h2 className="text-3xl md:text-[2.75rem] font-display font-extrabold text-text mb-12">
@@ -171,7 +171,7 @@ export default function ForetagPage() {
               <ScrollReveal key={step.label} delay={i * 0.08}>
                 <div className="relative bg-white rounded-2xl p-6 md:p-8 border border-border/60 shadow-sm hover:shadow-lg transition-all duration-300 h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="flex items-center justify-center h-12 w-12 rounded-full bg-brand-red text-white font-display font-extrabold text-lg shadow-md shadow-brand-red/20">
+                    <span className="flex items-center justify-center h-12 w-12 rounded-full bg-brand-navy text-white font-display font-extrabold text-lg shadow-md shadow-brand-navy/20">
                       {i + 1}
                     </span>
                     <div className="h-11 w-11 rounded-xl bg-brand-navy text-white flex items-center justify-center">
@@ -206,10 +206,10 @@ export default function ForetagPage() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Button
                 asChild
-                className="bg-brand-red text-white hover:bg-brand-red/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-red/25 hover:scale-[1.02] transition-all duration-300"
+                className="bg-brand-gold text-brand-navy hover:bg-brand-gold/90 font-display font-semibold rounded-full px-10 h-14 shadow-lg shadow-brand-gold/25 hover:scale-[1.02] transition-all duration-300"
               >
                 <a href="mailto:kathe.andersson@boostbyfcr.se">
-                  Skicka ett mejl <ArrowRight className="ml-2 h-4 w-4" />
+                  Skicka ett mejl <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
               <Button
