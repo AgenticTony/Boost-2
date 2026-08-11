@@ -5,6 +5,9 @@
     "apps/*",
     "packages/*"
   ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "npm run build:public && npm run build:locked",
     "build:public": "cd apps/public-site && npm run build",

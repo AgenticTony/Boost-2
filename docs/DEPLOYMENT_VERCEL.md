@@ -8,15 +8,26 @@ serves exactly one output directory, and the build produces two.
 
 ---
 
+Both projects use Root Directory `./`, so both read the **same** root
+`vercel.json`. That file therefore holds only what is true for both apps -
+the SPA rewrite, asset caching, the renamed-page redirect. Build command and
+output directory are per-project and live in the dashboard.
+
+This is not a style choice. `vercel.json` takes precedence over Project
+Settings, so a `buildCommand` there would silently override both projects'
+dashboard overrides and build the same app twice.
+
 ## Project 1 — public site
 
-Configured by `vercel.json` at the repo root. Nothing to set in the dashboard.
+Settings → Build & Development, with "Override" ticked:
 
 | Setting | Value |
 |---|---|
-| Root Directory | *(repo root — leave empty)* |
-| Build Command | `npm run build:public` *(from vercel.json)* |
-| Output Directory | `apps/public-site/dist` *(from vercel.json)* |
+| Framework Preset | Other |
+| Root Directory | `./` |
+| Build Command | `npm run build:public` |
+| Output Directory | `apps/public-site/dist` |
+| Node.js Version | 22.x or newer |
 
 ### Environment variables
 
@@ -34,14 +45,15 @@ at a deployed function.
 
 ## Project 2 — locked area
 
-The root `vercel.json` would aim this project at the public site, so set these
-in the dashboard under Settings → Build & Development, with "Override" ticked:
+Settings → Build & Development, with "Override" ticked:
 
 | Setting | Value |
 |---|---|
-| Root Directory | *(repo root — leave empty)* |
+| Framework Preset | Other |
+| Root Directory | `./` |
 | Build Command | `npm run build:locked` |
 | Output Directory | `apps/locked-area/dist` |
+| Node.js Version | 22.x or newer |
 
 Environment: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
@@ -50,8 +62,8 @@ Environment: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 Installing from inside an app cannot resolve the workspace link, and the build
 fails on a missing module.
 
-This project also needs the SPA rewrite — add it in the dashboard, or give the
-project its own `vercel.json` and point Root Directory at the repo root anyway.
+The SPA rewrite comes from the shared root `vercel.json`, so there is nothing
+extra to configure here.
 
 ---
 
